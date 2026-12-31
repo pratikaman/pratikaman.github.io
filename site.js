@@ -144,6 +144,47 @@
     again.push(draw);
   }
 
+  // ---- crossed out: the pen goes through each one the first time you scroll there ----
+  function crossOut() {
+    const marks = $$("s.tag").map((el) => {
+      const svg = make("svg", { class: "ink strike", "aria-hidden": "true" });
+      el.append(svg);
+      let pts;
+      const draw = () => {
+        const w = el.offsetWidth, h = el.offsetHeight, tilt = 2 + Math.random() * 4;
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        svg.textContent = "";
+        pts = jitter(sampleLine(-4, h / 2 + tilt, w + 4, h / 2 - tilt, 9), Math.random, 1.1);
+        boil(svg, [pts], calm ? 0 : 0.3, 2.4);
+      };
+      draw();
+      let width = el.offsetWidth;
+      new ResizeObserver(() => { if (el.offsetWidth !== width) { width = el.offsetWidth; draw(); } }).observe(el);
+      again.push(draw);
+      return svg;
+    });
+    if (calm || !marks.length) return;
+    marks.forEach((svg) => svg.classList.add("waiting"));
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      marks.forEach((svg, i) => setTimeout(() => {
+        svg.classList.remove("waiting");
+        for (const p of svg.children) {
+          p.setAttribute("pathLength", 1);
+          p.animate([{ strokeDasharray: "1 2", strokeDashoffset: 1 }, { strokeDasharray: "1 2", strokeDashoffset: 0 }], { duration: 170, easing: "ease-out" });
+        }
+      }, 350 + i * 190));
+    }, { rootMargin: "0px 0px -18% 0px" });
+    seen.observe(marks[0].parentElement);
+  }
+  for (const el of $$(".aside-arrow")) {
+    const svg = sheet("0 0 64 64", ""), draw = () => doodle(svg, "M58 50C34 54 16 42 16 12 M5 25L16 11L28 23", false, 3.6);
+    el.append(svg);
+    draw();
+    again.push(draw);
+  }
+
   // ---- controls and marks, all from drawably ----
   const keep = (sketch) => { again.push(() => sketch.resketch()); return sketch; };
   let editing = () => document.body.contentEditable === "true";
@@ -204,6 +245,7 @@
   // measure only once the pen font is in
   document.fonts.load('18px "Drawably Pen"').catch(() => {}).then(() => {
     dress();
+    crossOut();
     keep(drawably.drawablyButton(btn));
     writeName(true);
     mark();
