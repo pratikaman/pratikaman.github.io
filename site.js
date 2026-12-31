@@ -170,15 +170,15 @@
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         seen.unobserve(target);
-        const now = performance.now(), row = [...target.querySelectorAll(".strike")], start = Math.max(now + 350, free);
-        free = start + row.length * 190 + 200;
+        const now = performance.now(), row = [...target.querySelectorAll(".strike")], start = Math.max(now + 350, free), step = Math.min(190, 1900 / row.length);
+        free = start + row.length * step + 200;
         row.forEach((svg, i) => setTimeout(() => {
           svg.classList.remove("waiting");
           for (const p of svg.children) {
             p.setAttribute("pathLength", 1);
             p.animate([{ strokeDasharray: "1 2", strokeDashoffset: 1 }, { strokeDasharray: "1 2", strokeDashoffset: 0 }], { duration: 170, easing: "ease-out" });
           }
-        }, start - now + i * 190));
+        }, start - now + i * step));
       }
     }, { rootMargin: "0px 0px -18% 0px" });
     new Set(marks.map((svg) => svg.closest("dd"))).forEach((row) => seen.observe(row));
