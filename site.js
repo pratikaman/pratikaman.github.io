@@ -165,18 +165,23 @@
     });
     if (calm || !marks.length) return;
     marks.forEach((svg) => svg.classList.add("waiting"));
+    let free = 0; // one pen: a row waits until the row before it is done
     const seen = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      seen.disconnect();
-      marks.forEach((svg, i) => setTimeout(() => {
-        svg.classList.remove("waiting");
-        for (const p of svg.children) {
-          p.setAttribute("pathLength", 1);
-          p.animate([{ strokeDasharray: "1 2", strokeDashoffset: 1 }, { strokeDasharray: "1 2", strokeDashoffset: 0 }], { duration: 170, easing: "ease-out" });
-        }
-      }, 350 + i * 190));
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        seen.unobserve(target);
+        const now = performance.now(), row = [...target.querySelectorAll(".strike")], start = Math.max(now + 350, free);
+        free = start + row.length * 190 + 200;
+        row.forEach((svg, i) => setTimeout(() => {
+          svg.classList.remove("waiting");
+          for (const p of svg.children) {
+            p.setAttribute("pathLength", 1);
+            p.animate([{ strokeDasharray: "1 2", strokeDashoffset: 1 }, { strokeDasharray: "1 2", strokeDashoffset: 0 }], { duration: 170, easing: "ease-out" });
+          }
+        }, start - now + i * 190));
+      }
     }, { rootMargin: "0px 0px -18% 0px" });
-    seen.observe(marks[0].parentElement);
+    new Set(marks.map((svg) => svg.closest("dd"))).forEach((row) => seen.observe(row));
   }
   for (const el of $$(".aside-arrow")) {
     const svg = sheet("0 0 64 64", ""), draw = () => doodle(svg, "M58 50C34 54 16 42 16 12 M5 25L16 11L28 23", false, 3.6);
