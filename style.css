@@ -1,174 +1,212 @@
-html {
-  scroll-behavior: smooth;
+/* v4: a sheet of paper and one pen. Strokes come from drawably (drawably.dev). */
+@font-face {
+  font-family: "Drawably Pen";
+  src: url("drawably/DrawablyPen.ttf") format("truetype");
+  font-display: block;
 }
+
+:root {
+  --paper: #e3e3e1;
+  --ink: #18181b;
+  --ink-soft: #474645;
+  --pen: #2724d1;
+  --drawably-stroke: var(--pen);
+  --drawably-fill: var(--pen);
+  --drawably-paper: var(--paper);
+  --hand: "Drawably Pen", "Comic Neue", "Segoe Print", "Bradley Hand", system-ui, sans-serif;
+}
+:root[data-ink="pencil"] { --pen: #55534f; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
 body {
-  font-family: 'Courier New', Courier, monospace;
-  line-height: 1.6;
-  color: #00ff00;
-  background-color: #000;
-  max-width: 800px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.5 var(--hand);
+  font-synthesis: none;
+  overflow-x: clip; /* strokes may wobble past the edge */
+}
+/* paper grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.drawably-host, .drawably-button, .drawably-badge, .drawably-kbd { font-family: var(--hand); }
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; font-weight: 400; }
+a { color: var(--pen); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 4px; border-radius: 4px; }
+.btn:focus-visible { outline: none; } /* drawably draws its own focus ring */
+.note { color: var(--ink-soft); }
+
+/* ---- hero ---- */
+.hero {
+  position: relative;
+  min-height: min(100svh, 860px);
+  display: grid;
+  grid-template-columns: 300px minmax(0, 620px) 300px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 72px 40px 88px;
 }
-h1, h2 {
-  color: #00ff00;
-}
-h1 {
-  border-bottom: 2px solid #00ff00;
-  padding-bottom: 10px;
-}
-h2 {
-  margin-top: 20px;
-}
-.contact-info {
-  background-color: #001100;
-  padding: 10px;
-  border-radius: 5px;
-}
-.section {
-  margin-bottom: 20px;
-}
-.job {
-  margin-bottom: 15px;
-}
-.job-title {
-  font-weight: bold;
-}
-.job-date {
-  font-style: italic;
-  color: #008800;
-}
-@media (max-width: 600px) {
-  body {
-      padding: 10px;
-  }
-}
-.cursor {
-  animation: blink 1s step-end infinite;
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-.command {
-  color: #ffff00;
-}
-.output {
-  color: #00ff00;
-}
+.brand { text-align: center; }
+.cat { width: 108px; height: 108px; margin: 0 auto 18px; }
+.cat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.name-ink { display: block; width: 100%; height: auto; overflow: visible; }
+h1 { font-size: clamp(56px, 7.4vw, 104px); line-height: 1.1; color: var(--pen); }
+h1.inked { font-size: 0; line-height: 0; }
+/* hold the name's place until the pen starts; if the script never runs, show it as text */
+.js h1:not(.inked) { font-size: 0; aspect-ratio: 6210 / 1000; animation: show-name 0s 4s forwards; }
+@keyframes show-name { to { font-size: clamp(56px, 7.4vw, 104px); aspect-ratio: auto; } }
+.tagline { max-width: 23em; margin: 22px auto 0; font-size: 23px; line-height: 1.45; color: var(--ink-soft); text-wrap: balance; }
 
-a {
-  color: #00ff00;
-  text-decoration: none;
-  cursor: pointer;
-}
+.side { display: flex; flex-direction: column; gap: 48px; }
+.side-right { align-items: flex-end; }
+.piece:nth-child(1) { rotate: -2deg; }
+.piece:nth-child(2) { rotate: 1.4deg; }
+.piece:nth-child(3) { rotate: -1.2deg; }
+.piece:nth-child(4) { rotate: 1.8deg; }
+.side-left .piece:nth-child(1) { margin-left: 128px; margin-bottom: 30px; }
+.side-left .piece:nth-child(3) { margin-left: 44px; }
+.side-left .piece:nth-child(4) { margin-left: 12px; }
+.side-right .piece:nth-child(1) { margin-right: 86px; }
+.side-right .piece:nth-child(3) { margin-right: 30px; }
+.btn { text-decoration: none; padding: 9px 18px; white-space: nowrap; }
+.btn.drawably-button--scribble span { background: var(--paper); padding: 0 7px; border-radius: 5px; }
+.inks { display: flex; gap: 18px; }
+.inks label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
+.hint { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 16px; }
+@media (hover: none) { .hint { display: none; } }
 
-a:hover {
-  text-decoration: underline;
-}
-
-.contact-info a[href="#vibes"] {
-  color: #ffcc00;
-}
-
-.contact-info a[href="#vibes"]:hover {
-  color: #ffff00;
-}
-
-.vibes {
-  background-color: #001100;
-  padding: 10px 14px 14px;
-  border-radius: 5px;
-  border: 1px solid #003300;
-}
-
-.vibes h2 {
-  margin-top: 0;
-}
-
-.rainbow {
-  background: linear-gradient(
-    90deg,
-    #ff0040,
-    #ff8c00,
-    #ffee00,
-    #00e676,
-    #00b0ff,
-    #7c4dff,
-    #ff0040
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: rainbow-shift 4s linear infinite;
-}
-
-@keyframes rainbow-shift {
-  to { background-position: 200% center; }
-}
-
-.vibes a {
-  color: #ffcc00;
-}
-
-.vibes a:hover {
-  color: #ffff00;
-}
 #editToggle {
   position: fixed;
   top: 14px;
-  right: 14px;
+  right: 18px;
   z-index: 10;
-  font-family: inherit;
-  font-size: 0.8rem;
-  color: #00ff00;
-  background-color: #001100;
-  border: 1px solid #003300;
-  border-radius: 5px;
-  padding: 6px 10px;
-  cursor: pointer;
+  font-size: 16px;
+  background: var(--paper);
+  border-radius: 10px;
 }
 
-#editToggle:hover {
-  border-color: #00ff00;
+/* ---- the page ---- */
+.rest {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 48px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 40px 120px;
 }
+.toc { position: sticky; top: 72px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.toc a { padding: 5px 4px; color: var(--ink-soft); text-decoration: none; }
+.toc a:hover, .toc a[aria-current] { color: var(--pen); }
 
-#editToggle:focus-visible {
-  outline: 2px solid #ffff00;
-  outline-offset: 2px;
-}
+section { scroll-margin-top: 56px; }
+h2 { font-size: 40px; line-height: 1.2; color: var(--pen); margin-bottom: 20px; }
+h3 { font-size: 22px; line-height: 1.35; }
+main p, main li { max-width: 68ch; }
+.lead { font-size: 21px; line-height: 1.62; }
+.loop { white-space: nowrap; margin: 0 13px 0 9px; }
+.walk { height: 56px; margin: 44px 0; border: 0; position: relative; }
+.walk svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-body.editing {
-  caret-color: #00ff00;
-  outline: 1px dashed #006600;
-  outline-offset: -8px;
-}
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 18px 32px; align-items: baseline; }
+dt { color: var(--ink-soft); }
+dd { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.tag { padding: 4px 13px; font: 400 18px/1.4 var(--hand); }
 
-body.editing #editToggle {
-  color: #ffff00;
-  border-color: #ffff00;
-}
+article + article { margin-top: 32px; }
+.when { color: var(--ink-soft); margin: 2px 0 10px; }
+ul { list-style: none; }
+.dashes li, .checks li { margin: 6px 0; }
+.sub { color: var(--ink-soft); margin: -10px 0 30px; }
 
-body.editing::before {
-  content: "click anywhere and type";
-  position: fixed;
-  top: 48px;
-  right: 14px;
-  z-index: 10;
-  font-size: 0.68rem;
-  color: #00aa00;
-  background-color: #000;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
+.apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 44px; }
+.apps li { position: relative; padding-left: 94px; min-height: 74px; overflow-wrap: anywhere; }
+.apps .doodle { position: absolute; left: 0; top: 0; width: 72px; height: 72px; overflow: visible; }
+.apps h3 a { text-decoration-color: transparent; transition: text-decoration-color 0.15s; }
+.apps h3 a:hover, .apps h3 a:focus-visible { text-decoration-color: currentColor; }
+.apps p { font-size: 17px; line-height: 1.45; color: var(--ink-soft); }
+.apps em { font-style: normal; }
+code { font-family: inherit; color: var(--ink); }
 
-/* On a phone the button would shove the h1 onto two lines, so it moves out
-   of the header and sits within thumb reach instead. */
-@media (max-width: 600px) {
-  #editToggle { top: auto; bottom: 12px; right: 12px; font-size: 0.75rem; }
-  /* No room to float a hint without landing on the text; the button label
-     already says how to get out. */
-  body.editing::before { content: none; }
+/* strokes drawn by site.js */
+.ink path { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- editing ---- */
+body.editing { caret-color: var(--pen); }
+body.editing h1.inked { font-size: clamp(56px, 7.4vw, 104px); line-height: 1.1; }
+body.editing h1.inked .name-ink { display: none; }
+
+@media (max-width: 1120px) {
+  .hero { display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 84px 24px 60px; gap: 34px; }
+  .brand { order: -1; width: min(100%, 560px); }
+  .side, .side-right { flex-flow: row wrap; justify-content: center; align-items: center; gap: 18px 22px; }
+  .side .piece:nth-child(n) { margin: 0; }
+  #hi { display: none; }
+  .hint { position: static; margin-top: 4px; }
 }
+@media (max-width: 1000px) {
+  .rest { display: block; padding: 0 22px 96px; }
+  .toc { display: none; }
+}
+@media (max-width: 720px) {
+  .apps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  dl { grid-template-columns: 1fr; gap: 10px; }
+  dd + dt { margin-top: 14px; }
+  .lead { font-size: 19px; }
+  .tagline { font-size: 20px; }
+  .walk { margin: 32px 0; }
+}
+@media (max-width: 400px) {
+  .apps li { padding-left: 78px; }
+  .apps .doodle { width: 60px; height: 60px; }
+}
+/* on a phone the button sits within thumb reach */
+@media (max-width: 600px) { #editToggle { top: auto; bottom: 14px; right: 14px; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media print {
+  :root { --paper: #fff; }
+  body { font-size: 11pt; }
+  body::after, #editToggle, .toc, .hint, .inks, #hi, .cat, .walk, body > svg { display: none !important; }
+  .hero { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 0; }
+  .brand { order: -1; width: 60%; }
+  .tagline { margin-top: 4px; font-size: 13pt; }
+  .side, .side-right { flex-flow: row wrap; justify-content: center; align-items: center; gap: 8px 14px; }
+  .side .piece:nth-child(n) { margin: 0; rotate: none; }
+  .rest { display: block; padding: 0; max-width: none; }
+  section { margin-top: 22px; }
+  h2 { font-size: 20pt; margin-bottom: 8px; break-after: avoid; }
+  h3 { font-size: 13pt; }
+  article + article { margin-top: 14px; }
+  .lead { font-size: 12pt; line-height: 1.45; }
+  .tag { font-size: 11pt; }
+  /* drawn marks are measured for the screen, so paper gets plain ones */
+  :is(.dashes, .checks, .under, em) .drawably-svg { display: none; }
+  .dashes, .checks { padding-left: 18px; }
+  .dashes { list-style: "- "; }
+  .checks { list-style: disc; }
+  .under, em { text-decoration: underline; }
+  .sub { margin: 0 0 12px; }
+  .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  .apps li { padding-left: 50px; min-height: 40px; }
+  .apps li, article { break-inside: avoid; }
+  .apps .doodle { width: 38px; height: 38px; }
+  .apps p { font-size: 10pt; line-height: 1.35; }
+}
+/* the same three-frame flicker drawably uses, for strokes drawn by site.js */
+.drawably-svg-frames { --drawably-frame: 0; animation: drawably-boil 1200ms step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .drawably-svg-frames { animation: none; } }
+@media print { .drawably-svg, .drawably-svg-frames { animation: none !important; } }

@@ -4,164 +4,296 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pratik Aman - Resume</title>
+    <meta name="description" content="Random walker who stumbled from quantum physics into coding.">
+    <meta name="theme-color" content="#e3e3e1">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%232724d1' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 56V26L8 8l14 9c6-2 14-2 20 0l14-9-2 18v30z' fill='%23e3e3e1'/%3E%3Cpath d='M24 33v4M40 33v4M29 45l3 3 3-3'/%3E%3C/svg%3E">
+    <link rel="preload" href="drawably/DrawablyPen.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="drawably/drawably.css">
     <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <header>
-        <h1>> <span class="command">cat</span> resume.txt<span class="cursor">█</span></h1>
-        <div class="contact-info output">
-            <p>Name: Pratik Aman</p>
-            <p>Email: <a href="mailto:pratikaman.atom@gmail.com">pratikaman.atom@gmail.com</a> | Phone: (91) 7369854621 | Location: Bangalore, India</p>
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/pratikaman/" target="_blank">linkedin.com/in/pratikaman/</a> | GitHub: <a href="https://github.com/pratikaman" target="_blank">github.com/pratikaman</a></p>
-            <p>also: <a href="#vibes">37 files in ~/vibes</a></p>
+    <button id="editToggle" type="button" contenteditable="false" aria-pressed="false" title="Make this page editable">Edit this page</button>
+
+    <header class="hero" id="top">
+        <div class="side side-left">
+            <p class="piece note" id="hi">say hi</p>
+            <p class="piece"><a class="btn" id="email" data-variant="solid" href="mailto:pratikaman.atom@gmail.com">pratikaman.atom@gmail.com</a></p>
+            <p class="piece"><a class="btn" href="tel:+917369854621">(91) 7369854621</a></p>
+            <p class="piece note">Bangalore, India</p>
         </div>
+
+        <div class="brand">
+            <div class="cat" id="cat" aria-hidden="true"></div>
+            <h1 id="name">Pratik Aman</h1>
+            <p class="tagline">Random walker who stumbled from <span class="mark">quantum physics</span> into coding.</p>
+        </div>
+
+        <div class="side side-right">
+            <p class="piece"><a class="btn" href="https://github.com/pratikaman" target="_blank" rel="noopener">GitHub</a></p>
+            <p class="piece"><a class="btn" href="https://www.linkedin.com/in/pratikaman/" target="_blank" rel="noopener">LinkedIn</a></p>
+            <p class="piece"><a class="btn" data-variant="scribble" href="#vibes"><span>37 files in ~/vibes</span></a></p>
+            <div class="piece inks" contenteditable="false">
+                <label><span class="radio"><input type="radio" name="ink" value="pen" checked></span>Pen</label>
+                <label><span class="radio"><input type="radio" name="ink" value="pencil"></span>Pencil</label>
+            </div>
+        </div>
+
+        <p class="hint note" contenteditable="false">Press <kbd>S</kbd> to sketch it all again</p>
     </header>
 
-    <section class="section">
-        <h2>> <span class="command">grep</span> "Summary" resume.txt</h2>
-        <p class="output">Random walker who stumbled from quantum physics into coding. Now manipulating bits instead of atoms. I apply Schrödinger's equation to debugging: my code exists in a superposition of working and not working until someone observes it. When not collapsing wave functions into elegant solutions, I'm exploring how AI might eventually replace me (but hopefully not too soon). My commit history is cleaner than my apartment, and my algorithms are more efficient than my morning routine.</p>
-    </section>
+    <div class="rest">
+        <nav class="toc" aria-label="On this page" contenteditable="false">
+            <a href="#summary">Summary</a>
+            <a href="#skills">Skills</a>
+            <a href="#work">Work</a>
+            <a href="#vibes">Vibes</a>
+            <a href="#education">Education</a>
+            <a href="#moocs">MOOCs</a>
+        </nav>
 
-    <section class="section">
-        <h2>> <span class="command">ls</span> skills/</h2>
-        <ul class="output">
-            <li>Programming_Languages: Python Dart Javascript Java</li>
-            <li>Tech_stack: Flutter Django DRF FastApi HTML5 CSS React</li>
-            <!-- <li>Databases: MySQL MongoDB SQLite</li> -->
-            <!-- <li>Tools: </li> -->
-        </ul>
-    </section>
+        <main>
+            <section id="summary">
+                <h2>Summary</h2>
+                <p class="lead">Now manipulating bits instead of atoms. I apply Schrödinger's equation to debugging: my code exists in a superposition of working and not working <span class="under">until someone observes it</span>. When not collapsing wave functions into elegant solutions, I'm exploring how AI might eventually replace me (but hopefully <span class="loop">not too soon</span>). My commit history is cleaner than my apartment, and my algorithms are more efficient than my morning routine.</p>
+            </section>
 
-    <section class="section">
-        <h2>> <span class="command">cat</span> work_experience.log</h2>
+            <hr class="walk">
 
-        <div class="job output">
-            <p class="job-title">SDE - Wooqer</p>
-            <p class="job-date">September 2024 - Present</p>
-            <ul>
-                <li>Worked on wooqer android app.</li>
-                <li>Currently doing some ai and backend stuff.</li>
-        </div>
+            <section id="skills">
+                <h2>Skills</h2>
+                <dl>
+                    <dt>Programming languages</dt>
+                    <dd><span class="tag">Python</span> <span class="tag">Dart</span> <span class="tag">Javascript</span> <span class="tag">Java</span></dd>
+                    <dt>Tech stack</dt>
+                    <dd><span class="tag">Flutter</span> <span class="tag">Django</span> <span class="tag">DRF</span> <span class="tag">FastApi</span> <span class="tag">HTML5</span> <span class="tag">CSS</span> <span class="tag">React</span></dd>
+                    <!-- <dt>Databases</dt> MySQL MongoDB SQLite -->
+                    <!-- <dt>Tools</dt> -->
+                </dl>
+            </section>
 
+            <hr class="walk">
 
-        <div class="job output">
-            <p class="job-title">SDE - Big Fat Indian House/ Four Oh Four Tech Private Limited</p>
-            <p class="job-date">January 2022 - February 2024</p>
-            <ul>
-                <li>Worked on a matrimony app from scratch (lovemarriage.app) and it backend using Flutter and Django</li>
-                <li>Implemented a LLM based feature.This allows user to express themselves and their ideal match's characteristics using movie characters.</li>
-                <li>Match recommendation system- Implemented a match recommendation system using LLM.</li>
-        </div>
+            <section id="work">
+                <h2>Work</h2>
+                <article>
+                    <h3>SDE - Wooqer</h3>
+                    <p class="when">September 2024 - Present</p>
+                    <ul class="dashes">
+                        <li>Worked on wooqer android app.</li>
+                        <li>Currently doing some ai and backend stuff.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>SDE - Big Fat Indian House/ Four Oh Four Tech Private Limited</h3>
+                    <p class="when">January 2022 - February 2024</p>
+                    <ul class="dashes">
+                        <li>Worked on a matrimony app from scratch (lovemarriage.app) and it backend using Flutter and Django</li>
+                        <li>Implemented a LLM based feature.This allows user to express themselves and their ideal match's characteristics using movie characters.</li>
+                        <li>Match recommendation system- Implemented a match recommendation system using LLM.</li>
+                    </ul>
+                </article>
+            </section>
 
-    </section>
+            <hr class="walk">
 
-    <section class="section vibes" id="vibes">
-        <h2>> <span class="command">ls</span> <span class="rainbow">vibes</span>/</h2>
-        <p class="output"># apps built entirely on vibes.</p>
-        <ul class="output">
-            <li><strong><a href="https://github.com/pratikaman/PostureMalone" target="_blank">PostureMalone</a>:</strong> Menu-bar posture coach — AirPods motion sensors catch you slouchin' and TTS tells you to sit up.</li>
-            <li><strong><a href="https://github.com/pratikaman/AirPodsHeadTracker" target="_blank">AirPodsHeadTracker</a>:</strong> Realtime head orientation from AirPods motion sensors, in 3D — CMHeadphoneMotionManager + SceneKit.</li>
-            <li><strong><a href="https://github.com/pratikaman/GitSwitch" target="_blank">GitSwitch</a>:</strong> macOS menu bar app for switching between GitHub accounts.</li>
-            <li><strong><a href="https://github.com/pratikaman/Sweep" target="_blank">Sweep</a>:</strong> macOS disk-space cleaner with 53 rules, three risk tiers, and a guard rail that gates every deletion.</li>
-            <li><strong><a href="https://github.com/pratikaman/gym-tracker" target="_blank">gym-tracker</a>:</strong> Web app for logging workouts.</li>
-            <li><strong><a href="https://github.com/pratikaman/DroidDrive" target="_blank">DroidDrive</a>:</strong> Finder for your Android phone — plug in USB and browse <code>/sdcard</code> like a local disk, no MTP.</li>
-            <li><strong><a href="https://github.com/pratikaman/FaceLight" target="_blank">FaceLight</a>:</strong> Menu-bar brightness that follows <em>your</em> face — look away and the screen dims, strangers are ignored.</li>
-            <li><strong><a href="https://github.com/pratikaman/SentryCam" target="_blank">SentryCam</a>:</strong> Menu bar app that photographs anyone using your Mac while you're away — on-device Vision, no cloud.</li>
-            <li><strong><a href="https://github.com/pratikaman/Singularity" target="_blank">Singularity</a>:</strong> A black hole that eats your Mac screen — Metal-powered desktop toy.</li>
-            <li><strong><a href="https://github.com/pratikaman/Flytrap" target="_blank">Flytrap</a>:</strong> Burglar alarm for your MacBook's lid — open it and a siren fires, powered by the hidden hinge-angle sensor.</li>
-            <li><strong><a href="https://github.com/pratikaman/Pointy" target="_blank">Pointy</a>:</strong> Swap your Mac's cursor for a pizza slice — system-wide, via the WindowServer's private cursor APIs.</li>
-            <li><strong><a href="https://github.com/pratikaman/ClaudeSwitch" target="_blank">ClaudeSwitch</a>:</strong> Menu bar app that shows how much rate limit each Claude Code account has left, then launches the one with headroom.</li>
-            <li><strong><a href="https://github.com/pratikaman/hogwarts-tube" target="_blank">HogwartsTube</a>:</strong> Chrome extension that reskins YouTube as Hogwarts — candlelight gold on castle-night navy, with a Lumos/Nox toggle.</li>
-            <li><strong><a href="https://github.com/pratikaman/Panic" target="_blank">Panic</a>:</strong> Boss key for your Mac — hit ⌥Esc and every window vanishes behind a punishingly boring budget spreadsheet.</li>
-            <li><strong><a href="https://github.com/pratikaman/thedial" target="_blank">The Dial</a>:</strong> Ham radio without the radio — tune a shared band, talk to whoever answers, and watch messages garble with distance.</li>
-            <li><strong><a href="https://github.com/pratikaman/Firefly" target="_blank">Firefly</a>:</strong> Keyboard backlight on autopilot — it reads the sun's position and the ambient light sensor to decide how much glow the keys need.</li>
-            <li><strong><a href="https://github.com/pratikaman/Bearing" target="_blank">Bearing</a>:</strong> Tilt-controlled marble maze — roll a glowing ball to the goal by tipping the whole laptop, powered by the hidden accelerometer.</li>
-            <li><strong><a href="https://github.com/pratikaman/Flipbook" target="_blank">Flipbook</a>:</strong> Send a file to another device's camera as a flickering strip of QR codes — no Wi-Fi, no cable (<a href="https://pratikaman.com/Flipbook/" target="_blank">try it</a>).</li>
-            <li><strong><a href="https://github.com/pratikaman/Boogie" target="_blank">Boogie</a>:</strong> A pixel-art dancer who lives on top of your Dock — VirtuaGirl for the Mac, and the whole sprite is code.</li>
-            <li><strong><a href="https://github.com/pratikaman/Eddy" target="_blank">Eddy</a>:</strong> Live wallpaper — a fluid simulation swirls behind your desktop icons and dances to whatever your Mac is playing.</li>
-            <li><strong><a href="https://github.com/pratikaman/NewtonsCradle" target="_blank">NewtonsCradle</a>:</strong> Live wallpaper Newton's cradle behind your desktop icons — tilt the laptop and the balls follow gravity.</li>
-            <li><strong><a href="https://pilcrow-psi.vercel.app" target="_blank">Pilcrow</a>:</strong> Paste anything and the invisible Unicode hiding inside it lights up as proofreader's marks in the margin.</li>
-            <li><strong><a href="https://github.com/pratikaman/crt-tube" target="_blank">CRT Tube</a>:</strong> Mac app that plays YouTube in a floating, resizable Macintosh, plus a Chrome extension with the same curved glass, scanlines, and phosphor glow.</li>
-            <li><strong><a href="https://github.com/pratikaman/Thock" target="_blank">Thock</a>:</strong> Every key you press on your Mac plays a sound — a typewriter, a gunshot, a meow, a quack, or anything you drop in.</li>
-            <li><strong><a href="https://github.com/pratikaman/DeskPlant" target="_blank">Desk Plant</a>:</strong> A little plant on your Mac that grows as you focus — turn work sessions into a garden, with no guilt when you take a break.</li>
-            <li><strong><a href="https://github.com/pratikaman/LittleWindow" target="_blank">Little Window</a>:</strong> A quiet corner of your Mac — a rainy cabin, a train journey, or an orbital observatory, with changing light and optional ambient sound.</li>
-            <li><strong>BambuBar:</strong> Your Bambu Lab printer in the Mac menu bar — track prints, temperatures, fans, and lights across multiple printers, with a live camera view over your local network.</li>
-            <li><strong><a href="https://github.com/pratikaman/TouchOTP" target="_blank">TouchOTP</a>:</strong> Your authenticator codes behind your fingerprint — import from Google Authenticator, then one Touch ID fills the code field for you, or shows every code from the menu bar.</li>
-            <li><strong><a href="https://github.com/pratikaman/DiskSpace" target="_blank">DiskSpace</a>:</strong> Free disk space in your Mac menu bar — one click shows a usage bar that turns orange then red as the drive fills, plus used, total, and purgeable space.</li>
-            <li><strong><a href="https://github.com/pratikaman/billboard" target="_blank">Billboard</a>:</strong> A departures board hanging from your Mac's menu bar that shows what every Claude Code session is doing — as a split-flap, LED sign, letterboard, or e-ink.</li>
-             <li><strong><a href="https://github.com/pratikaman/dockosaur" target="_blank">Dockosaur</a>:</strong> A pixel dino that runs on top of your Dock — jump spikes, saws, and hawks with a tap of Right ⌥ from any app, without leaving your work.</li>
-            <li><strong><a href="https://github.com/pratikaman/crush-can" target="_blank">Press Soda</a>:</strong> A soda can under a hydraulic press that you crush with your Mac trackpad — press harder with Force Touch and it crumples into real, uneven folds.</li>
-            <li><strong><a href="https://github.com/pratikaman/yapper" target="_blank">yapper</a>:</strong> A tiny egg on your Mac where Codex goes to unwind — type on its pixel screen and Codi, Codex on its day off, yaps back. No code, no tasks, just yap.</li>
-            <li><strong><a href="https://github.com/pratikaman/telly" target="_blank">telly</a>:</strong> YouTube in your terminal, dressed up as a 1980s Ceefax page — search, flick through thumbnails, and watch videos with sound.</li>
-            <li><strong><a href="https://github.com/pratikaman/christmas-snow" target="_blank">Christmas Snow</a>:</strong> Tiny Santas patrol your Dock while snow piles up on your tabs. Sweep the drifts with your cursor or tilt your MacBook to send the flakes sideways.</li>
-            <li><strong><a href="https://github.com/pratikaman/picam-watch-portable" target="_blank">Pi Cam Watch</a>:</strong> Turn a Raspberry Pi camera or webcam into a lookout — when a person or animal walks by, you get a snapshot by email with the visitor highlighted.</li>
-            <li><strong><a href="https://github.com/pratikaman/bolo" target="_blank">Bolo</a>:</strong> Talk instead of typing on your Mac — hold a key, speak, and clean text lands at your cursor. Nothing leaves the machine.</li>
-        </ul>
-    </section>
+            <!-- To add an app: copy an <li>, and in data-draw write an SVG path on a 64 by 64 square.
+                 The pen redraws it by hand. Without data-draw it gets a scribble. Then update "37 files" above. -->
+            <section id="vibes">
+                <h2>Vibes</h2>
+                <p class="sub">apps built entirely on vibes.</p>
+                <ul class="apps">
+                <li data-draw="M39 13a7 7 0 1 1-14 0a7 7 0 1 1 14 0 M31 21C22 28 21 38 27 46H44V58 M28 29L42 36 M18 46H36 M27 46V58 M42 9l5-3 M43 14h6">
+                    <h3><a href="https://github.com/pratikaman/PostureMalone" target="_blank">PostureMalone</a></h3>
+                    <p>Menu-bar posture coach — AirPods motion sensors catch you slouchin' and TTS tells you to sit up.</p>
+                </li>
+                <li data-draw="M44 25a12 12 0 1 1-24 0a12 12 0 1 1 24 0 M28 22v2 M36 22v2 M28 30C31 32 33 32 36 30 M18 22C12 22 12 29 17 29V36 M46 22C52 22 52 29 47 29V36 M11 47C18 59 46 59 53 47 M45 48L54 46L56 54">
+                    <h3><a href="https://github.com/pratikaman/AirPodsHeadTracker" target="_blank">AirPodsHeadTracker</a></h3>
+                    <p>Realtime head orientation from AirPods motion sensors, in 3D — CMHeadphoneMotionManager + SceneKit.</p>
+                </li>
+                <li data-draw="M21 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0 M21 52a5 5 0 1 1-10 0a5 5 0 1 1 10 0 M53 20a5 5 0 1 1-10 0a5 5 0 1 1 10 0 M16 18V46 M48 26C47 38 17 32 16 45">
+                    <h3><a href="https://github.com/pratikaman/GitSwitch" target="_blank">GitSwitch</a></h3>
+                    <p>macOS menu bar app for switching between GitHub accounts.</p>
+                </li>
+                <li data-draw="M52 6L34 32 M27 28L42 38 M27 28C22 40 16 47 7 51C17 60 27 61 34 58C36 50 38 45 42 38 M19 46l-5 9 M29 47l-4 12">
+                    <h3><a href="https://github.com/pratikaman/Sweep" target="_blank">Sweep</a></h3>
+                    <p>macOS disk-space cleaner with 53 rules, three risk tiers, and a guard rail that gates every deletion.</p>
+                </li>
+                <li data-draw="M24 32H40 M16 19H24V45H16Z M40 19H48V45H40Z M9 25H16V39H9Z M48 25H55V39H48Z">
+                    <h3><a href="https://github.com/pratikaman/gym-tracker" target="_blank">gym-tracker</a></h3>
+                    <p>Web app for logging workouts.</p>
+                </li>
+                <li data-draw="M17 29C18 11 46 11 47 29Z M22 7L26 14 M42 7L38 14 M27 21v2 M37 21v2 M17 34H47V51H17Z M10 34V46 M54 34V46 M26 51V60 M38 51V60">
+                    <h3><a href="https://github.com/pratikaman/DroidDrive" target="_blank">DroidDrive</a></h3>
+                    <p>Finder for your Android phone — plug in USB and browse <code>/sdcard</code> like a local disk, no MTP.</p>
+                </li>
+                <li data-draw="M44 32a12 12 0 1 1-24 0a12 12 0 1 1 24 0 M28 29v1 M36 29v1 M27 36C30 40 34 40 37 36 M32 13V6 M32 58V51 M13 32H6 M58 32H51 M19 19l-5-5 M45 19l5-5 M19 45l-5 5 M45 45l5 5">
+                    <h3><a href="https://github.com/pratikaman/FaceLight" target="_blank">FaceLight</a></h3>
+                    <p>Menu-bar brightness that follows <em>your</em> face — look away and the screen dims, strangers are ignored.</p>
+                </li>
+                <li data-draw="M7 18H41V46H7Z M41 28L57 19V45L41 36 M31 32a7 7 0 1 1-14 0a7 7 0 1 1 14 0 M12 23h3">
+                    <h3><a href="https://github.com/pratikaman/SentryCam" target="_blank">SentryCam</a></h3>
+                    <p>Menu bar app that photographs anyone using your Mac while you're away — on-device Vision, no cloud.</p>
+                </li>
+                <li data-draw="M20 28C20 8 44 8 44 28 M41 31a9 9 0 1 1-18 0a9 9 0 1 1 18 0 M25 28L32 23 M24 33L37 24 M27 37L40 28 M32 39L40 33 M21 31C2 32 0 40 32 40C64 40 62 32 43 31 M23 42C26 50 38 50 41 42">
+                    <h3><a href="https://github.com/pratikaman/Singularity" target="_blank">Singularity</a></h3>
+                    <p>A black hole that eats your Mac screen — Metal-powered desktop toy.</p>
+                </li>
+                <li data-draw="M5 54H37 M37 54L55 24 M13 46C13 32 29 32 29 46Z M21 28V20 M9 33L4 28 M33 33L38 28">
+                    <h3><a href="https://github.com/pratikaman/Flytrap" target="_blank">Flytrap</a></h3>
+                    <p>Burglar alarm for your MacBook's lid — open it and a siren fires, powered by the hidden hinge-angle sensor.</p>
+                </li>
+                <li data-draw="M8 16C20 4 44 6 56 20L20 58Z M12 23C23 13 41 15 50 26 M26 29a4 4 0 1 0 1 0 M35 33a3 3 0 1 0 1 0 M23 43a3 3 0 1 0 1 0">
+                    <h3><a href="https://github.com/pratikaman/Pointy" target="_blank">Pointy</a></h3>
+                    <p>Swap your Mac's cursor for a pizza slice — system-wide, via the WindowServer's private cursor APIs.</p>
+                </li>
+                <li data-draw="M7 46C7 12 57 12 57 46 M32 46L44 27 M14 36l4 2 M21 24l3 4 M50 36l-4 2 M35 46a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M12 55H52">
+                    <h3><a href="https://github.com/pratikaman/ClaudeSwitch" target="_blank">ClaudeSwitch</a></h3>
+                    <p>Menu bar app that shows how much rate limit each Claude Code account has left, then launches the one with headroom.</p>
+                </li>
+                <li data-draw="M4 49C16 60 48 60 60 49C52 46 48 46 46 46L34 12L42 7L28 8L18 46C14 46 10 47 4 49 M20 39C28 44 38 44 44 39">
+                    <h3><a href="https://github.com/pratikaman/hogwarts-tube" target="_blank">HogwartsTube</a></h3>
+                    <p>Chrome extension that reskins YouTube as Hogwarts — candlelight gold on castle-night navy, with a Lumos/Nox toggle.</p>
+                </li>
+                <li data-draw="M7 11H57V53H7Z M7 21H57 M7 32H57 M7 42H57 M23 11V53 M40 11V53">
+                    <h3><a href="https://github.com/pratikaman/Panic" target="_blank">Panic</a></h3>
+                    <p>Boss key for your Mac — hit ⌥Esc and every window vanishes behind a punishingly boring budget spreadsheet.</p>
+                </li>
+                <li data-draw="M7 22H57V54H7Z M30 38a9 9 0 1 1-18 0a9 9 0 1 1 18 0 M21 38l4-5 M37 31H51 M37 38H51 M37 45H51 M16 22L46 7">
+                    <h3><a href="https://github.com/pratikaman/thedial" target="_blank">The Dial</a></h3>
+                    <p>Ham radio without the radio — tune a shared band, talk to whoever answers, and watch messages garble with distance.</p>
+                </li>
+                <li data-draw="M40 33C40 46 36 52 32 52C28 52 24 46 24 33C24 16 40 16 40 33 M25 38H39 M29 20C28 13 24 10 20 10 M35 20C36 13 40 10 44 10 M24 28C12 20 6 28 8 37C15 40 20 38 25 34 M40 28C52 20 58 28 56 37C49 40 44 38 39 34 M32 57V61 M24 55l-3 4 M40 55l3 4">
+                    <h3><a href="https://github.com/pratikaman/Firefly" target="_blank">Firefly</a></h3>
+                    <p>Keyboard backlight on autopilot — it reads the sun's position and the ambient light sensor to decide how much glow the keys need.</p>
+                </li>
+                <li data-draw="M8 8H56V56H8Z M8 22H38 M24 36H56 M24 36V46 M40 56V47 M52 16a5 5 0 1 1-10 0a5 5 0 1 1 10 0">
+                    <h3><a href="https://github.com/pratikaman/Bearing" target="_blank">Bearing</a></h3>
+                    <p>Tilt-controlled marble maze — roll a glowing ball to the goal by tipping the whole laptop, powered by the hidden accelerometer.</p>
+                </li>
+                <li data-draw="M8 8H26V26H8Z M38 8H56V26H38Z M8 38H26V56H8Z M15 15h4v4h-4Z M45 15h4v4h-4Z M15 45h4v4h-4Z M38 38h6v6h-6Z M50 38h6 M50 47v9 M38 52h6">
+                    <h3><a href="https://github.com/pratikaman/Flipbook" target="_blank">Flipbook</a></h3>
+                    <p>Send a file to another device's camera as a flickering strip of QR codes — no Wi-Fi, no cable (<a href="https://pratikaman.com/Flipbook/" target="_blank">try it</a>).</p>
+                </li>
+                <li data-draw="M37 11a6 6 0 1 1-12 0a6 6 0 1 1 12 0 M31 18C34 26 30 32 32 38 M32 24L46 14 M32 24L20 32L12 24 M32 38L44 45L41 58 M32 38L22 48L10 47">
+                    <h3><a href="https://github.com/pratikaman/Boogie" target="_blank">Boogie</a></h3>
+                    <p>A pixel-art dancer who lives on top of your Dock — VirtuaGirl for the Mac, and the whole sprite is code.</p>
+                </li>
+                <li data-draw="M32 33C31 28 39 28 39 34C39 43 25 43 25 33C25 20 46 19 47 34C48 52 18 54 16 34C14 12 44 6 54 22">
+                    <h3><a href="https://github.com/pratikaman/Eddy" target="_blank">Eddy</a></h3>
+                    <p>Live wallpaper — a fluid simulation swirls behind your desktop icons and dances to whatever your Mac is playing.</p>
+                </li>
+                <li data-draw="M7 9H57 M12 9V56 M52 9V56 M22 9L11 34 M29 9V38 M37 9V38 M45 9V38 M13 38a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M33 42a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M41 42a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M49 42a4 4 0 1 1-8 0a4 4 0 1 1 8 0">
+                    <h3><a href="https://github.com/pratikaman/NewtonsCradle" target="_blank">NewtonsCradle</a></h3>
+                    <p>Live wallpaper Newton's cradle behind your desktop icons — tilt the laptop and the balls follow gravity.</p>
+                </li>
+                <li data-draw="M35 9V56 M46 9V56 M52 9H28C10 9 10 35 28 35H35">
+                    <h3><a href="https://pilcrow-psi.vercel.app" target="_blank">Pilcrow</a></h3>
+                    <p>Paste anything and the invisible Unicode hiding inside it lights up as proofreader's marks in the margin.</p>
+                </li>
+                <li data-draw="M6 18H58V54H6Z M13 25C22 22 34 22 42 25C44 32 44 40 42 47C34 50 22 50 13 47C11 40 11 32 13 25 M50 28v1 M50 36v1 M22 7L32 18L43 7">
+                    <h3><a href="https://github.com/pratikaman/crt-tube" target="_blank">CRT Tube</a></h3>
+                    <p>Mac app that plays YouTube in a floating, resizable Macintosh, plus a Chrome extension with the same curved glass, scanlines, and phosphor glow.</p>
+                </li>
+                <li data-draw="M16 14H48L57 50H7Z M22 19H42L46 40H18Z M28 34L32 24L36 34 M30 31h4">
+                    <h3><a href="https://github.com/pratikaman/Thock" target="_blank">Thock</a></h3>
+                    <p>Every key you press on your Mac plays a sound — a typewriter, a gunshot, a meow, a quack, or anything you drop in.</p>
+                </li>
+                <li data-draw="M20 40H44L41 58H23Z M32 40V20 M32 30C22 32 15 26 14 16C25 15 32 20 32 30 M32 24C33 13 40 7 50 7C51 18 44 25 32 24">
+                    <h3><a href="https://github.com/pratikaman/DeskPlant" target="_blank">Desk Plant</a></h3>
+                    <p>A little plant on your Mac that grows as you focus — turn work sessions into a garden, with no guilt when you take a break.</p>
+                </li>
+                <li data-draw="M10 8H54V54H10Z M32 8V54 M10 31H54 M5 54H59 M19 14l-3 6 M27 20l-3 6 M42 13l-3 6 M50 19l-3 6 M20 38l-3 6 M45 38l-3 6">
+                    <h3><a href="https://github.com/pratikaman/LittleWindow" target="_blank">Little Window</a></h3>
+                    <p>A quiet corner of your Mac — a rainy cabin, a train journey, or an orbital observatory, with changing light and optional ambient sound.</p>
+                </li>
+                <li data-draw="M8 8H56V56H8Z M8 18H56 M27 18H37V25L32 31L27 25Z M22 48V38H42V48 M14 48H50">
+                    <h3>BambuBar</h3>
+                    <p>Your Bambu Lab printer in the Mac menu bar — track prints, temperatures, fans, and lights across multiple printers, with a live camera view over your local network.</p>
+                </li>
+                <li data-draw="M14 40C10 14 54 10 50 40 M21 46C16 22 48 18 44 44C43 50 42 53 40 57 M28 52C26 42 24 28 32 28C40 28 38 42 34 58 M32 37C32 44 31 50 29 57 M12 26C18 10 38 6 48 18">
+                    <h3><a href="https://github.com/pratikaman/TouchOTP" target="_blank">TouchOTP</a></h3>
+                    <p>Your authenticator codes behind your fingerprint — import from Google Authenticator, then one Touch ID fills the code field for you, or shows every code from the menu bar.</p>
+                </li>
+                <li data-draw="M14 12H50L57 40V54H7V40Z M7 40H57 M46 47h4 M13 47H34">
+                    <h3><a href="https://github.com/pratikaman/DiskSpace" target="_blank">DiskSpace</a></h3>
+                    <p>Free disk space in your Mac menu bar — one click shows a usage bar that turns orange then red as the drive fills, plus used, total, and purgeable space.</p>
+                </li>
+                <li data-draw="M6 14H29V50H6Z M35 14H58V50H35Z M6 32H29 M35 32H58 M12 44L17 21L23 44 M41 21H52L45 44">
+                    <h3><a href="https://github.com/pratikaman/billboard" target="_blank">Billboard</a></h3>
+                    <p>A departures board hanging from your Mac's menu bar that shows what every Claude Code session is doing — as a split-flap, LED sign, letterboard, or e-ink.</p>
+                </li>
+                <li data-draw="M30 10H54V24H42V28H50 M42 28V40C42 46 38 48 34 48V57H39 M26 48V57H31 M26 48C14 47 9 38 8 28C16 38 26 34 30 22V10 M37 16v1 M42 34h5v4">
+                    <h3><a href="https://github.com/pratikaman/dockosaur" target="_blank">Dockosaur</a></h3>
+                    <p>A pixel dino that runs on top of your Dock — jump spikes, saws, and hawks with a tap of Right ⌥ from any app, without leaving your work.</p>
+                </li>
+                <li data-draw="M14 6H50V14H14Z M32 6V1 M20 20C28 17 36 17 44 20L40 28L47 34L39 42L45 50C36 55 28 55 19 50L25 42L18 35L25 28Z M25 28C31 31 35 30 40 28 M25 42C30 45 35 44 39 42 M10 58H54">
+                    <h3><a href="https://github.com/pratikaman/crush-can" target="_blank">Press Soda</a></h3>
+                    <p>A soda can under a hydraulic press that you crush with your Mac trackpad — press harder with Force Touch and it crumples into real, uneven folds.</p>
+                </li>
+                <li data-draw="M50 36C50 50 42 58 32 58C22 58 14 50 14 36C14 20 24 6 32 6C40 6 50 20 50 36 M22 28H42V42H22Z M28 33v2 M36 33v2 M29 39C31 40 33 40 35 39 M26 50v1 M32 51v1 M38 50v1">
+                    <h3><a href="https://github.com/pratikaman/yapper" target="_blank">yapper</a></h3>
+                    <p>A tiny egg on your Mac where Codex goes to unwind — type on its pixel screen and Codi, Codex on its day off, yaps back. No code, no tasks, just yap.</p>
+                </li>
+                <li data-draw="M6 12H58V52H6Z M6 21H58 M12 17h1 M18 17h1 M27 29L40 37L27 45Z">
+                    <h3><a href="https://github.com/pratikaman/telly" target="_blank">telly</a></h3>
+                    <p>YouTube in your terminal, dressed up as a 1980s Ceefax page — search, flick through thumbnails, and watch videos with sound.</p>
+                </li>
+                <li data-draw="M32 6V58 M9 19L55 45 M55 19L9 45 M26 9L32 16L38 9 M26 55L32 48L38 55 M9 27L17 24L15 15 M55 37L47 40L49 49 M55 27L47 24L49 15 M9 37L17 40L15 49">
+                    <h3><a href="https://github.com/pratikaman/christmas-snow" target="_blank">Christmas Snow</a></h3>
+                    <p>Tiny Santas patrol your Dock while snow piles up on your tabs. Sweep the drifts with your cursor or tilt your MacBook to send the flakes sideways.</p>
+                </li>
+                <li data-draw="M4 32C16 12 48 12 60 32C48 52 16 52 4 32 M42 32a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M35 32a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M32 8V3 M14 13l-3-4 M50 13l3-4">
+                    <h3><a href="https://github.com/pratikaman/picam-watch-portable" target="_blank">Pi Cam Watch</a></h3>
+                    <p>Turn a Raspberry Pi camera or webcam into a lookout — when a person or animal walks by, you get a snapshot by email with the visitor highlighted.</p>
+                </li>
+                <li data-draw="M32 6C24 6 23 12 23 18V28C23 40 41 40 41 28V18C41 12 40 6 32 6 M15 28C15 52 49 52 49 28 M32 47V58 M23 58H41 M29 17h6 M29 24h6">
+                    <h3><a href="https://github.com/pratikaman/bolo" target="_blank">Bolo</a></h3>
+                    <p>Talk instead of typing on your Mac — hold a key, speak, and clean text lands at your cursor. Nothing leaves the machine.</p>
+                </li>
+                </ul>
+            </section>
 
-    <section class="section">
-        <h2>> <span class="command">echo</span> $EDUCATION</h2>
+            <hr class="walk">
 
-        <p class="output"><strong>Master of Science in Physics</strong></p>
-        <p class="output">Indian Institute of Technology Delhi, Graduated: 2019</p>
+            <section id="education">
+                <h2>Education</h2>
+                <article>
+                    <h3>Master of Science in Physics</h3>
+                    <p>Indian Institute of Technology Delhi, Graduated: 2019</p>
+                </article>
+                <article>
+                    <h3>Bachelor of Science in Physics</h3>
+                    <p>Banaras Hindu University, Graduated: 2017</p>
+                </article>
+            </section>
 
-        <p class="output"><strong>Bachelor of Science in Physics</strong></p>
-        <p class="output">Banaras Hindu University, Graduated: 2017</p>
-    </section>
+            <hr class="walk">
 
-    <section class="section">
-      <h2>> <span class="command">echo</span> $MOOCS</h2>
+            <section id="moocs">
+                <h2>MOOCs</h2>
+                <ul class="checks">
+                    <li>CS50’s Introduction to Computer Science, Harvard (Edx)</li>
+                    <li>CS50’s Introduction to Databases with SQL, Harvard (Edx)</li>
+                    <li>CS50’s Introduction to Programming with Python, Harvard (Edx)</li>
+                    <li>Python for Data science, IIT Madras (NPTEL)</li>
+                    <li>Entrepreneurship, IIT Madras (NPTEL)</li>
+                    <li>Street Fighting Mathematics, MITx (Edx)</li>
+                    <li>8.01x Classical Mechanics, MITx (Edx)</li>
+                    <li>8.02x Electricity and Magnetism, MITx (Edx)</li>
+                    <li>8.MReVx Mechanics Review, MITx (Edx)</li>
+                </ul>
+            </section>
 
-      <p class="output"><strong>CS50’s Introduction to Computer Science, Harvard (Edx)</strong></p>
-      <p class="output"><strong>CS50’s Introduction to Databases with SQL, Harvard (Edx)</strong></p>
-      <p class="output"><strong>CS50’s Introduction to Programming with Python, Harvard (Edx)</strong></p>
-      <p class="output"><strong>Python for Data science, IIT Madras (NPTEL)</strong></p>
-      <p class="output"><strong>Entrepreneurship, IIT Madras (NPTEL)</strong></p>
+            <!-- <section id="projects">
+                <h2>Projects</h2>
+                Vendor_Management_System: Vendor Management System using Django and Django REST Framework. This system will handle vendor profiles, track purchase orders, and calculate vendor performance metrics.
+                Crawl_Pilot: This project involves the development of a REST API suite for web crawling and data extraction. The primary goal is to provide efficient tools for scraping web pages, summarizing their content, and analyzing link structures. Additional functionality will include asynchronous bulk processing of URLs and reporting on crawled data.
+            </section> -->
+        </main>
+    </div>
 
-      <p class="output"><strong>Street Fighting Mathematics, MITx (Edx)</strong></p>
-      <p class="output"><strong>8.01x Classical Mechanics, MITx (Edx)</strong></p>
-      <p class="output"><strong>8.02x Electricity and Magnetism, MITx (Edx)</strong></p>
-      <p class="output"><strong>8.MReVx Mechanics Review, MITx (Edx)</strong></p>
-
-  </section>
-
-<!--    <section class="section">-->
-<!--        <h2>> <span class="command">ls</span> projects/</h2>-->
-<!--        <ul class="output">-->
-<!--            &lt;!&ndash; <li><strong>Vendor_Management_System:</strong> Vendor Management System using Django and Django REST Framework. This system will handle vendor profiles, track purchase orders, and calculate vendor performance metrics.</li> &ndash;&gt;-->
-<!--            <li><strong>Crawl_Pilot:</strong> This project involves the development of a REST API suite for web crawling and data extraction. The primary goal is to provide efficient tools for scraping web pages, summarizing their content, and analyzing link structures. Additional functionality will include asynchronous bulk processing of URLs and reporting on crawled data.</li>-->
-<!--        </ul>-->
-<!--    </section>-->
-
-<button id="editToggle" contenteditable="false" aria-pressed="false" title="Make this page editable">&gt; <span class="command">vim</span> resume.txt</button>
-
-<script>
-(() => {
-    // The whole page becomes editable via the browser's own contenteditable.
-    // The toggle itself is contenteditable="false" so it stays clickable, and
-    // Escape always works, even if an edit mangles the button.
-    const btn = document.getElementById("editToggle");
-    const body = document.body;
-    const OFF = '&gt; <span class="command">vim</span> resume.txt';
-    const ON  = '&gt; <span class="command">:wq</span> — or esc';
-
-    const editing = () => body.contentEditable === "true";
-
-    function setEditing(on) {
-        body.contentEditable = on ? "true" : "false";
-        body.spellcheck = false;
-        body.classList.toggle("editing", on);
-        btn.innerHTML = on ? ON : OFF;
-        btn.setAttribute("aria-pressed", String(on));
-        btn.title = on ? "Stop editing" : "Make this page editable";
-        if (!on) getSelection().removeAllRanges();
-    }
-
-    btn.addEventListener("click", () => setEditing(!editing()));
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && editing()) { setEditing(false); btn.focus(); }
-    });
-})();
-</script>
+    <script src="drawably/drawably.js"></script>
+    <script src="site.js"></script>
 </body>
 </html>
