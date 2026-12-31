@@ -88,15 +88,30 @@ h1.inked { font-size: 0; line-height: 0; }
 .hint { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 16px; }
 @media (hover: none) { .hint { display: none; } }
 
-#editToggle {
+.tools {
   position: fixed;
   top: 14px;
   right: 18px;
   z-index: 10;
-  font-size: 16px;
-  background: var(--paper);
-  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  pointer-events: none; /* the gaps between buttons belong to the page */
 }
+.tools button { font-size: 16px; background: var(--paper); border-radius: 10px; pointer-events: auto; }
+@media (any-pointer: coarse) { .tools button { min-height: 44px; } }
+
+/* ---- doodling: offered on tablets, and anywhere a pen shows up ---- */
+#doodleToggle, #doodleUndo, #doodleClear, #doodleNote, .doodling #editToggle { display: none; }
+@media (any-pointer: coarse) and (min-width: 600px) and (min-height: 500px) { #doodleToggle { display: inline-flex; } }
+.has-pen #doodleToggle, .doodling :is(#doodleToggle, #doodleUndo, #doodleClear) { display: inline-flex; }
+body.editing #doodleToggle { display: none; }
+.doodling #doodleNote:not(:empty) { display: block; flex-basis: 100%; text-align: right; font-size: 16px; }
+.doodling { cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.doodling.pen-near { touch-action: none; } /* Windows only, see site.js */
+.hero, section { position: relative; }
+.doodles { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 4; }
 
 /* ---- the page ---- */
 .rest {
@@ -184,15 +199,15 @@ body.editing h1.inked .name-ink { display: none; }
   .apps li { padding-left: 78px; }
   .apps .doodle { width: 60px; height: 60px; }
 }
-/* on a phone the button sits within thumb reach */
-@media (max-width: 600px) { #editToggle { top: auto; bottom: 14px; right: 14px; } }
+/* on a phone the buttons sit within thumb reach */
+@media (max-width: 600px) { .tools { top: auto; bottom: 14px; right: 14px; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
   :root { --paper: #fff; }
   body { font-size: 11pt; }
-  body::after, #editToggle, .toc, .hint, .inks, #hi, .cat, .walk, body > svg { display: none !important; }
+  body::after, .tools, .doodles, .toc, .hint, .inks, #hi, .cat, .walk, body > svg { display: none !important; }
   .hero { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 0; }
   .brand { order: -1; width: 60%; }
   .tagline { margin-top: 4px; font-size: 13pt; }

@@ -28,6 +28,10 @@ Apps added after a switch only exist in the version that was live at the time, s
 
 Copy an `<li>` in `index.html`, change the words, and put an SVG path on a 64 by 64 square in `data-draw`. The pen redraws it by hand. Without one, the app gets a scribble. Then update "37 files" near the top.
 
+## Doodling
+
+On a tablet, or anywhere a stylus is detected, a "Doodle" button appears. With it on, the pen draws on the page and fingers still scroll. Doodles are kept in the visitor's own browser (`localStorage`) and are never sent anywhere.
+
 ## Credits
 
 Strokes and font by [drawably](https://github.com/danielwh2/drawably) (MIT). I added a few missing characters to the font.

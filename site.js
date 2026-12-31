@@ -241,8 +241,117 @@
     if (!on) { getSelection().removeAllRanges(); writeName(true); }
   }
   btn.addEventListener("click", () => setEditing(!editing()));
+
+  // ---- doodle on the page with a stylus, while fingers still scroll ----
+  // Doodles stay in the visitor's own browser. Each hangs off the section it was drawn on, so it moves with that section when a tablet turns.
+  const root = document.documentElement, doodleBtn = $("#doodleToggle"), undoBtn = $("#doodleUndo"), clearBtn = $("#doodleClear"), doodleNote = $("#doodleNote");
+  const doodleLabel = document.createElement("span");
+  doodleLabel.textContent = doodleBtn.textContent;
+  doodleBtn.replaceChildren(doodleLabel);
+  const homes = $$(".hero, section").map((el) => { const svg = sheet("0 0 1 1", "doodles"); el.append(svg); return { id: el.id, el, svg }; });
+  let doodles = [], wiped = null, live = null; // live is the stroke under the pen; wiped lets Undo bring back a Clear
+  const doodling = () => root.classList.contains("doodling");
+  const onTools = (e) => e.target instanceof Element && e.target.closest(".tools");
+
+  // points are [x, y, width]; a new path starts wherever the pen presses harder or softer
+  function inkIn(g, p) {
+    const mid = (i) => `${f((p[i][0] + p[i + 1][0]) / 2)} ${f((p[i][1] + p[i + 1][1]) / 2)}`, runs = [];
+    p.forEach(([x, y, w], i) => {
+      if (!i || w !== p[i - 1][2]) runs.push({ w, d: "M" + (i ? mid(i - 1) : `${f(x)} ${f(y)}`) });
+      runs[runs.length - 1].d += `Q${f(x)} ${f(y)} ${i < p.length - 1 ? mid(i) : `${f(x + 0.1)} ${f(y)}`}`;
+    });
+    g.replaceChildren(...runs.map(({ w, d }) => make("path", { d, "stroke-width": f(w) })));
+  }
+  function hang(id, pts) {
+    const home = homes.find((h) => h.id === id), g = make("g");
+    home.svg.append(g);
+    if (pts.length) inkIn(g, pts);
+    return { id, home, g, pts };
+  }
+  function keepDoodles() {
+    undoBtn.disabled = !doodles.length && !wiped;
+    clearBtn.disabled = !doodles.length;
+    try { localStorage.setItem("doodles", JSON.stringify(doodles.map(({ id, pts }) => [id, pts.map((p) => p.map((n) => +n.toFixed(1)))]))); } catch {} // full or blocked: they last until reload
+  }
+  function undo() {
+    if (wiped) { doodles = wiped; wiped = null; doodles.forEach(({ home, g }) => home.svg.append(g)); }
+    else doodles.pop()?.g.remove();
+    keepDoodles();
+  }
+  function clear() {
+    if (!doodles.length) return;
+    wiped = doodles;
+    doodles = [];
+    wiped.forEach(({ g }) => g.remove());
+    keepDoodles();
+  }
+
+  function addPoint(e) {
+    const { left, top } = live.home.el.getBoundingClientRect(), x = e.clientX - left, y = e.clientY - top, last = live.pts[live.pts.length - 1];
+    if (last && Math.hypot(x - last[0], y - last[1]) < 1.2) return;
+    live.force += ((e.pressure || 0.5) - live.force) * (last ? 0.35 : 1);
+    live.pts.push([x, y, Math.round((1.4 + 2.8 * live.force) * 5) / 5]);
+  }
+  // Windows pens send no touch events for holdPage to cancel, so there CSS stops the scroll while the pen is near.
+  // Nowhere else: a pen hovering over an iPad must not stop a finger from scrolling.
+  const windows = /Windows/.test(navigator.userAgent);
+  document.addEventListener("pointerover", (e) => { if (e.pointerType === "pen") { root.classList.add("has-pen"); root.classList.toggle("pen-near", windows); } });
+  root.addEventListener("pointerleave", (e) => { if (e.pointerType === "pen") root.classList.remove("pen-near"); });
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "pen" || e.button !== 0 || live || !doodling() || onTools(e)) return;
+    e.preventDefault();
+    try { root.setPointerCapture(e.pointerId); } catch {}
+    const home = homes.findLast((h) => h.el.getBoundingClientRect().top <= e.clientY) || homes[0];
+    live = { ...hang(home.id, []), pointer: e.pointerId, force: 0, frame: 0 };
+    addPoint(e);
+    inkIn(live.g, live.pts);
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== live?.pointer) return;
+    const all = e.getCoalescedEvents?.() || [];
+    (all.length ? all : [e]).forEach(addPoint);
+    live.frame ||= requestAnimationFrame(() => { live.frame = 0; inkIn(live.g, live.pts); });
+  });
+  function lift(e) {
+    if (e.pointerId !== live?.pointer) return;
+    const { id, home, g, pts, frame } = live;
+    cancelAnimationFrame(frame);
+    live = null;
+    if (e.type === "pointercancel") { g.remove(); return; } // the system took the pen for a gesture of its own
+    inkIn(g, pts);
+    doodles.push({ id, home, g, pts });
+    wiped = null;
+    doodleNote.textContent = "";
+    keepDoodles();
+  }
+  document.addEventListener("pointerup", lift);
+  document.addEventListener("pointercancel", lift);
+  // a pen that lands on a link draws on it instead of opening it
+  document.addEventListener("click", (e) => { if (doodling() && e.pointerType === "pen" && !onTools(e)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("dragstart", (e) => { if (doodling()) e.preventDefault(); });
+  // CSS cannot tell a pen from a finger, so the pen's touches are cancelled here to stop them scrolling.
+  // Safari names them "stylus"; elsewhere the pointer event has already begun a stroke.
+  const holdPage = (e) => { if ((live || [...e.changedTouches].some((t) => t.touchType === "stylus")) && e.cancelable && !onTools(e)) e.preventDefault(); };
+
+  function setDoodling(on) {
+    root.classList.toggle("doodling", on);
+    doodleLabel.textContent = on ? "Done" : "Doodle";
+    doodleBtn.setAttribute("aria-pressed", String(on));
+    doodleBtn.title = on ? "Stop drawing" : "Draw on this page with your pen";
+    doodleNote.textContent = on ? "Your pen draws, your finger scrolls" : "";
+    for (const type of ["touchstart", "touchmove"]) document[on ? "addEventListener" : "removeEventListener"](type, holdPage, { passive: false });
+  }
+  doodleBtn.addEventListener("click", () => setDoodling(!doodling()));
+  undoBtn.addEventListener("click", undo);
+  clearBtn.addEventListener("click", clear);
+  try { for (const [id, pts] of JSON.parse(localStorage.getItem("doodles")) || []) if (pts.length && homes.some((h) => h.id === id)) doodles.push(hang(id, pts)); } catch {}
+  if (doodles.length) root.classList.add("has-pen"); // old doodles can always be cleared, whatever the screen size
+  keepDoodles();
+
   addEventListener("keydown", (e) => {
     if (e.key === "Escape" && editing()) { setEditing(false); btn.focus(); return; }
+    if (e.key === "Escape" && doodling()) { setDoodling(false); return; }
+    if (e.key.toLowerCase() === "z" && (e.metaKey || e.ctrlKey) && doodling()) { e.preventDefault(); undo(); return; }
     if (e.key.toLowerCase() !== "s" || e.metaKey || e.ctrlKey || e.altKey || editing()) return;
     again.forEach((draw) => draw());
   });
@@ -251,7 +360,7 @@
   document.fonts.load('18px "Drawably Pen"').catch(() => {}).then(() => {
     dress();
     crossOut();
-    keep(drawably.drawablyButton(btn));
+    $$(".tools button").forEach((el) => keep(drawably.drawablyButton(el)));
     writeName(true);
     mark();
     addEventListener("scroll", mark, { passive: true });

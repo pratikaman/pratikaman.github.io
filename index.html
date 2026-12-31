@@ -13,7 +13,13 @@
     <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-    <button id="editToggle" type="button" contenteditable="false" aria-pressed="false" title="Make this page editable">Edit this page</button>
+    <div class="tools" contenteditable="false">
+        <button id="doodleUndo" type="button">Undo</button>
+        <button id="doodleClear" type="button">Clear</button>
+        <button id="doodleToggle" type="button" aria-pressed="false" title="Draw on this page with your pen">Doodle</button>
+        <button id="editToggle" type="button" aria-pressed="false" title="Make this page editable">Edit this page</button>
+        <p id="doodleNote" class="note" role="status"></p>
+    </div>
 
     <header class="hero" id="top">
         <div class="side side-left">
